@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Majd &amp; Sara · RSVP</title>
+<meta property="og:title" content="Majd &amp; Sara · RSVP">
+<meta property="og:description" content="Saturday, January 2, 2027 · Bedford, MA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1.1 -1.1 2.2 2.2'%3E%3Cpath d='M0 .85 C-.95 .2 -1.05 -.55 -.5 -.8 C-.22 -.92 -.05 -.75 0 -.5 C.05 -.75 .22 -.92 .5 -.8 C1.05 -.55 .95 .2 0 .85Z' fill='%23d85a86'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="petals" aria-hidden="true" id="petals"></div>
+<div id="corners"></div>
+<main>
+ <nav aria-label="Language" id="langs"></nav>
+ <article id="card" lang="en" dir="ltr">
+  <p class="bism gild" lang="ar" dir="rtl">بسم الله الرحمن الرحيم</p>
+  <h1 class="gild" id="names">Majd &amp; Sara</h1>
+  <p class="arname gild" lang="ar" dir="rtl" id="arname">مجد وسارا</p>
+  <div id="divider"></div>
+  <p class="date" id="date"></p>
+  <form id="form" novalidate>
+   <h2 id="q"></h2>
+   <label for="name" id="nameLabel"></label>
+   <input name="name" id="name" autocomplete="name" maxlength="100" required>
+   <fieldset id="choices">
+    <label><input type="radio" name="attending" value="yes" required><span id="yes"></span></label>
+    <label><input type="radio" name="attending" value="no"><span id="no"></span></label>
+   </fieldset>
+   <button class="send" id="send" type="submit"></button>
+   <p role="alert" id="error" hidden></p>
+  </form>
+  <p class="thanks" role="status" id="thanks" hidden></p>
+ </article>
+</main>
+<footer class="scene" aria-hidden="true" id="scene"></footer>
+
+<script>
+// ---- Replies go to the hosts' Google Form (its answers land in their Google Sheet). ----
+const FORM = { id: "1FAIpQLScsRd2oBQrFk-ig1kbt9u0w9XTZvAQYNXvwUuFS7Cy6xO2G-g", name: "entry.1220192237", attending: "entry.1486777869", time: "entry.1789019262" };
+
+const copy = {
+ en: ["Saturday, January 2, 2027 · 3 PM","Will you join us?","Your name","Accept","Decline","Send my reply","Sending…","Thank you for letting us know.","Your reply could not be sent. Please try again.","Please write your name and choose an answer."],
+ ar: ["السبت، ٢ يناير ٢٠٢٧ · ٣ مساءً","هل ستشاركوننا فرحتنا؟","الاسم","سأحضر","لن أحضر","إرسال الرد","جارٍ الإرسال…","شكرًا لإبلاغنا بردّكم.","تعذّر إرسال الرد. يرجى المحاولة مجددًا.","يرجى كتابة الاسم واختيار الرد."],
+ fa: ["شنبه، ۲ ژانویهٔ ۲۰۲۷ · ساعت ۳ بعدازظهر","در جشن نامزدی ما همراه می‌شوید؟","نام شما","می‌آیم","نمی‌آیم","ارسال پاسخ","در حال ارسال…","از اینکه به ما خبر دادید سپاسگزاریم.","پاسخ ارسال نشد. لطفاً دوباره تلاش کنید.","لطفاً نام خود را بنویسید و یک پاسخ انتخاب کنید."],
+ az: ["Şənbə, 2 yanvar 2027 · saat 15:00","Nişan mərasimimizə gələcəksiniz?","Adınız","Gələcəyəm","Gələ bilməyəcəyəm","Cavabımı göndər","Göndərilir…","Cavabınız üçün təşəkkür edirik.","Cavabınız göndərilmədi. Yenidən cəhd edin.","Zəhmət olmasa adınızı yazın və cavab seçin."]
+};
+// The 6 PM invitation links here with ?t=6, so its guests see the later time.
+const six = new URLSearchParams(location.search).get("t") === "6";
+const sixPm = { en:"Saturday, January 2, 2027 · 6 PM", ar:"السبت، ٢ يناير ٢٠٢٧ · ٦ مساءً", fa:"شنبه، ۲ ژانویهٔ ۲۰۲۷ · ساعت ۶ عصر", az:"Şənbə, 2 yanvar 2027 · saat 18:00" };
+const names = { en:"Majd & Sara", ar:"مجد وسارا", fa:"مجد و سارا", az:"Majd və Sara" };
+
+// ---- Drawings shared with the invitation video ----
+const HEART = "M0 .85 C-.95 .2 -1.05 -.55 -.5 -.8 C-.22 -.92 -.05 -.75 0 -.5 C.05 -.75 .22 -.92 .5 -.8 C1.05 -.55 .95 .2 0 .85Z";
+const spiral = (() => { const p = []; for (let a = 0; a <= Math.PI * 4.6; a += 0.12) { const r = 0.57 * (1 - a / (Math.PI * 5.1)); p.push((Math.cos(a) * r).toFixed(3) + " " + (Math.sin(a) * r).toFixed(3)); } return "M" + p.join(" L"); })();
+const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="gild" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c99a45"/><stop offset=".45" stop-color="#e8c77a"/><stop offset=".55" stop-color="#b8862f"/><stop offset="1" stop-color="#8c5f1f"/></linearGradient>
+ <g id="rose">${[0,1,2,3,4].map(i=>`<path transform="rotate(${i*72+17})" d="M0 0 C-.78 -.12 -.66 -1.04 0 -1 C.66 -1.04 .78 -.12 0 0Z" fill="#d85a86" stroke="#9a2c55" stroke-width=".05"/>`).join("")}<circle r=".6" fill="#f193b4"/><path d="${spiral}" fill="none" stroke="#9a2c55" stroke-width=".08" stroke-linecap="round"/><path d="M-.35 -.28 A.45 .45 0 0 1 .1 -.44" fill="none" stroke="#ffd3e1" stroke-width=".05" stroke-linecap="round"/></g>
+ <g id="bloom">${[0,1,2,3,4,5,6,7].map(i=>`<ellipse transform="rotate(${i*45})" cy="-.5" rx=".27" ry=".5" fill="#fbf6ee" stroke="#c39a55" stroke-width=".035"/>`).join("")}<circle r=".17" fill="#c39a55"/></g>
+ <path id="goldleaf" d="M0 0 Q.5 -.45 1 0 Q.5 .45 0 0Z" fill="#c9a36f" stroke="#a8772c" stroke-width=".05"/>
+</defs></svg>`;
+const use = (id, x, y, s, rot = 0) => `<use href="#${id}" transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"/>`;
+
+function divider() {
+ const vines = ["M18 0 C44 -13 74 13 106 1 C132 -8 154 -17 176 -7 C191 0 189 14 177 14 C167 14 166 4 173 3","M106 1 C119 9 126 19 118 23 C112 26 107 20 112 17","M30 3 C52 15 80 17 95 9","M146 -12 C156 -23 172 -27 186 -21 C192 -18 190 -12 185 -14"];
+ const leaves = [[60,-3,-129],[86,11,26],[134,-10,-146],[160,-16,-106],[117,22,57],[52,9,14]];
+ const half = m => `<g transform="scale(${m} 1)">${vines.map((d,i)=>`<path d="${d}" pathLength="1" class="vine" fill="none" stroke="#a8772c" stroke-width="${i?1.1:1.8}" stroke-linecap="round"/>`).join("")}${leaves.map(([x,y,a])=>use("goldleaf",x,y,12,a)).join("")}<circle cx="196" cy="-14" r="1.9" fill="#a8772c"/><circle cx="200" cy="6" r="1.4" fill="#a8772c"/>${use("rose",126,-14,8)}${use("bloom",70,15,8.5)}</g>`;
+ return `<svg class="divider" viewBox="-212 -34 424 66" aria-hidden="true">${half(1)}${half(-1)}<g transform="scale(17)"><g class="heart"><path d="${HEART}" fill="url(#gild)"/><path d="${HEART}" transform="translate(0 .05) scale(.62)" fill="#d85a86"/><path d="${HEART}" transform="translate(0 .03) scale(.8)" fill="none" stroke="#5a2338" stroke-width=".06"/><ellipse cx="-.38" cy="-.45" rx=".14" ry=".08" transform="rotate(-34 -.38 -.45)" fill="rgba(255,240,215,.7)"/></g></g></svg>`;
+}
+function spray(v, cls) {
+ const stems = ["M0 0 Q-23 -37 -25 -81 Q-29 -126 -52 -163","M-3 -5 Q-24 -43 -64 -69 Q-88 -88 -96 -108","M-8 -15 Q-16 -63 -4 -95 Q5 -117 8 -131"];
+ const stemLeaves = ["M-25 -85 Q-44 -90 -52 -110 Q-33 -107 -25 -85","M-18 -55 Q-15 -72 -8 -79 Q-7 -65 -18 -55","M-50 -60 Q-68 -54 -82 -67 Q-64 -74 -50 -60","M-37 -128 Q-24 -142 -28 -154 Q-40 -145 -37 -128"];
+ const dots = [[-12,-96],[-74,-128]].flatMap(([x,y],k)=>[0,1,2,3,4,5,6].map(i=>{const a=-2.2+i*.42,l=16+((i*7+k*3)%5)*3;return `<line x1="${x}" y1="${y}" x2="${x+Math.cos(a)*l}" y2="${y+Math.sin(a)*l}" stroke="#b8975e" stroke-width=".7"/><circle cx="${x+Math.cos(a)*l}" cy="${y+Math.sin(a)*l}" r="2.4" fill="#fff"/>`;})).join("");
+ const flowers = v%2===0 ? use("rose",-52,-163,29,7)+use("bloom",-96,-108,21,63)+use("rose",8,-131,14,-17) : use("bloom",-52,-163,31,7)+use("rose",-96,-108,19,63)+use("bloom",8,-131,15,-17);
+ return `<svg class="${cls}" viewBox="-135 -200 160 206" aria-hidden="true">${stems.map(d=>`<path d="${d}" fill="none" stroke="#b8975e" stroke-width="1.8" stroke-linecap="round"/>`).join("")}${stemLeaves.map(d=>`<path d="${d}" fill="#55745c" stroke="#b8975e" stroke-width="1.2"/>`).join("")}${dots}${flowers}</svg>`;
+}
+const couple = `<svg class="couple" viewBox="-125 -292 262 296" aria-hidden="true">
+ <path d="M-102 -134 L-34 -137 L-26 -5 L-49 -4 L-71 -99 L-82 -4 L-109 -4 Z" fill="#1a181c"/>
+ <path d="M-106 -8 L-82 -8 Q-75 0 -70 1 L-111 1 Z M-49 -8 L-28 -8 Q-17 -4 -13 1 L-49 1Z" fill="#0b0a0c"/>
+ <path d="M-75 -228 Q-102 -225 -111 -200 L-119 -139 L-104 -134 L-94 -163 L-99 -118 L-40 -117 L-46 -178 L-25 -159 L7 -173 L3 -188 L-24 -181 L-48 -218 Z" fill="#252328"/>
+ <path d="M-79 -225 L-64 -218 L-53 -222 L-60 -183Z" fill="#f5dfc6"/><path d="M-88 -221 L-79 -204 L-83 -198 L-60 -178 L-77 -222Z" fill="#45424b"/>
+ <path d="M-75 -241 L-57 -240 L-52 -221 Q-65 -212 -78 -223Z" fill="#b37c5c"/><path d="M-83 -267 Q-80 -286 -60 -282 Q-41 -281 -45 -260 L-40 -250 L-47 -249 Q-48 -231 -61 -233 Q-79 -233 -83 -252Z" fill="#d89d72"/>
+ <path d="M-86 -251 Q-92 -271 -82 -281 Q-71 -292 -54 -286 Q-43 -286 -42 -273 Q-53 -269 -66 -274 L-76 -264 L-78 -248Z" fill="#2b2529"/>
+ <path d="M-114 -140 L-104 -136 Q-99 -123 -104 -120 Q-113 -119 -116 -128Z" fill="#d89d72"/>
+ <path d="M42 -261 Q43 -280 59 -282 Q82 -285 87 -259 Q87 -242 99 -231 Q106 -213 92 -202 L48 -207 Q40 -224 44 -239Z" fill="#33262f"/>
+ <path d="M45 -260 Q49 -272 64 -270 L77 -260 L71 -242 L69 -225 L53 -220 L52 -237 Q43 -237 41 -246 L36 -250 L42 -252Z" fill="#dc9a74"/>
+ <path d="M42 -265 Q43 -282 62 -282 Q81 -285 84 -259 L73 -253 Q62 -264 58 -273 Q52 -265 42 -262Z" fill="#36282e"/><circle cx="73" cy="-248" r="2.7" fill="#a8772c"/>
+ <path d="M51 -227 Q60 -218 70 -229 L84 -215 L76 -175 Q80 -147 96 -110 Q111 -63 130 -8 Q103 6 82 -1 Q58 -8 42 0 Q24 5 5 -3 Q23 -50 34 -111 Q44 -156 48 -179 L39 -214Z" fill="#c97870"/>
+ <path d="M52 -182 Q55 -133 32 -8 L18 -2 Q39 -96 44 -161Z" fill="#efad91"/><path d="M73 -174 Q75 -109 102 -5 L87 -4 Q66 -115 66 -171Z" fill="#a65960"/>
+ <path d="M46 -221 Q37 -220 32 -209 L23 -190 L5 -185 L3 -174 L31 -176 Q40 -177 44 -190 L53 -207Z" fill="#c97870"/>
+ <path d="M40 -212 L30 -190 L12 -182" fill="none" stroke="#a65960" stroke-width="1.4"/><path d="M6 -185 L4 -174" stroke="#a8772c" stroke-width="2.2"/>
+ <path d="M6 -188 Q9 -188 10 -183 L4 -174 L-3 -173 L-5 -180Z" fill="#d99c77"/>
+ <path d="M51 -222 L61 -216 L70 -224" fill="none" stroke="#a8772c" stroke-width="1.4"/><circle cx="61" cy="-215" r="2" fill="#a8772c"/>
+</svg>`;
+
+document.body.insertAdjacentHTML("afterbegin", defs);
+document.getElementById("divider").outerHTML = divider();
+document.getElementById("corners").outerHTML = spray(0, "corner tl") + spray(1, "corner tr");
+document.getElementById("scene").innerHTML = spray(0, "side l") + couple + spray(1, "side r") +
+ `<div class="hedge">${Array.from({length:16},(_,i)=>`<svg viewBox="-12 -12 24 24">${use(i%3===1?"bloom":"rose",0,0,i%3===1?10:9.5,i*37)}</svg>`).join("")}</div>`;
+document.getElementById("petals").innerHTML = [[4,0,11,0],[13,6,14,1],[22,3,12,2],[31,9,15,0],[42,1,13,1],[53,7,16,2],[61,4,12,0],[70,10,14,1],[79,2,13,2],[88,8,15,0],[95,5,12,1],[48,12,17,2],[17,13,16,1],[84,14,13,0]]
+ .map(([l,d,s,c])=>`<span style="left:${l}%;animation-delay:-${d}s;animation-duration:${s}s;background:${["#d85a86","#f193b4","#ffffff"][c]}"></span>`).join("");
+
+// ---- Language switch and the reply form ----
+let lang = "en", sending = false;
+const $ = id => document.getElementById(id);
+const langs = [["en","English"],["ar","العربية"],["fa","فارسی"],["az","Azərbaycanca"]];
+$("langs").innerHTML = langs.map(([k,l])=>`<button type="button" data-lang="${k}">${l}</button>`).join("");
+$("langs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { lang = b.dataset.lang; render(); } });
+function render() {
+ const c = copy[lang];
+ $("card").lang = lang; $("card").dir = (lang==="ar"||lang==="fa") ? "rtl" : "ltr";
+ document.querySelectorAll("#langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang===lang));
+ $("names").textContent = names[lang];
+ $("arname").hidden = (lang==="ar"||lang==="fa");
+ $("date").textContent = six ? sixPm[lang] : c[0];
+ $("q").textContent = c[1]; $("nameLabel").textContent = c[2]; $("yes").textContent = c[3]; $("no").textContent = c[4];
+ $("send").textContent = c[sending?6:5]; $("thanks").textContent = c[7];
+ if (!$("error").hidden) $("error").textContent = $("error").dataset.kind==="missing" ? c[9] : c[8];
+}
+function showError(kind) { $("error").dataset.kind = kind; $("error").hidden = false; render(); }
+$("form").addEventListener("submit", async e => {
+ e.preventDefault();
+ const name = $("name").value.trim(), choice = new FormData($("form")).get("attending");
+ if (!name || !choice) return showError("missing");
+ $("error").hidden = true; sending = true; $("send").disabled = true; render();
+ const body = new URLSearchParams({ [FORM.name]: name, [FORM.attending]: choice==="yes" ? "Yes" : "No", [FORM.time]: six ? "6 PM" : "3 PM" });
+ try {
+  // Google Forms accepts the answer but does not let pages read its response, so a network failure is the only error we can see.
+  await fetch(`https://docs.google.com/forms/d/e/${FORM.id}/formResponse`, { method: "POST", mode: "no-cors", body });
+  $("form").hidden = true; $("thanks").hidden = false;
+ } catch { showError("failed"); }
+ sending = false; $("send").disabled = false; render();
+});
+render();
+</script>
+</body>
+</html>

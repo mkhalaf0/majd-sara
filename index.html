@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1.1 -1.1 2.2 2.2'%3E%3Cpath d='M0 .85 C-.95 .2 -1.05 -.55 -.5 -.8 C-.22 -.92 -.05 -.75 0 -.5 C.05 -.75 .22 -.92 .5 -.8 C1.05 -.55 .95 .2 0 .85Z' fill='%23d85a86'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Amiri:wght@400;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,6 +23,7 @@
   <h1 class="gild" id="names">Majd &amp; Sara</h1>
   <p class="arname gild" lang="ar" dir="rtl" id="arname">مجد وسارا</p>
   <div id="divider"></div>
+  <p class="invite" id="invite"></p>
   <p class="date" id="date"></p>
   <form id="form" novalidate>
    <h2 id="q"></h2>
@@ -54,15 +55,18 @@ const copy = {
 const six = new URLSearchParams(location.search).get("t") === "6";
 const sixPm = { en:"Saturday, January 2, 2027 · 6 PM", ar:"السبت، ٢ يناير ٢٠٢٧ · ٦ مساءً", fa:"شنبه، ۲ ژانویهٔ ۲۰۲۷ · ساعت ۶ عصر", az:"Şənbə, 2 yanvar 2027 · saat 18:00" };
 const names = { en:"Majd & Sara", ar:"مجد وسارا", fa:"مجد و سارا", az:"Majd və Sara" };
+const invite = { en:"Join us to celebrate our engagement", ar:"يسعدنا أن تشاركونا فرحة خطوبتنا", fa:"خوشحال می‌شویم در جشن نامزدی‌مان کنار ما باشید", az:"Nişanımıza dəvətlisiniz" };
 
 // ---- Drawings shared with the invitation video ----
 const HEART = "M0 .85 C-.95 .2 -1.05 -.55 -.5 -.8 C-.22 -.92 -.05 -.75 0 -.5 C.05 -.75 .22 -.92 .5 -.8 C1.05 -.55 .95 .2 0 .85Z";
 const spiral = (() => { const p = []; for (let a = 0; a <= Math.PI * 4.6; a += 0.12) { const r = 0.57 * (1 - a / (Math.PI * 5.1)); p.push((Math.cos(a) * r).toFixed(3) + " " + (Math.sin(a) * r).toFixed(3)); } return "M" + p.join(" L"); })();
 const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <linearGradient id="gild" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c99a45"/><stop offset=".45" stop-color="#e8c77a"/><stop offset=".55" stop-color="#b8862f"/><stop offset="1" stop-color="#8c5f1f"/></linearGradient>
- <g id="rose">${[0,1,2,3,4].map(i=>`<path transform="rotate(${i*72+17})" d="M0 0 C-.78 -.12 -.66 -1.04 0 -1 C.66 -1.04 .78 -.12 0 0Z" fill="#d85a86" stroke="#9a2c55" stroke-width=".05"/>`).join("")}<circle r=".6" fill="#f193b4"/><path d="${spiral}" fill="none" stroke="#9a2c55" stroke-width=".08" stroke-linecap="round"/><path d="M-.35 -.28 A.45 .45 0 0 1 .1 -.44" fill="none" stroke="#ffd3e1" stroke-width=".05" stroke-linecap="round"/></g>
- <g id="bloom">${[0,1,2,3,4,5,6,7].map(i=>`<ellipse transform="rotate(${i*45})" cy="-.5" rx=".27" ry=".5" fill="#fbf6ee" stroke="#c39a55" stroke-width=".035"/>`).join("")}<circle r=".17" fill="#c39a55"/></g>
- <path id="goldleaf" d="M0 0 Q.5 -.45 1 0 Q.5 .45 0 0Z" fill="#c9a36f" stroke="#a8772c" stroke-width=".05"/>
+ <radialGradient id="rg"><stop offset=".08" stop-color="#d98ea4"/><stop offset=".55" stop-color="#f3c3cf"/><stop offset="1" stop-color="#fde6ea"/></radialGradient>
+ <radialGradient id="bg2" cy=".8" r=".9"><stop offset="0" stop-color="#efe0cc"/><stop offset=".6" stop-color="#fffaf3"/><stop offset="1" stop-color="#fffdf9"/></radialGradient>
+ <g id="rose" stroke="rgba(150,70,95,.32)" stroke-width=".03">${[0,1,2,3,4,5,6].map(i=>`<path transform="rotate(${i*51.4})" d="M0 0 C-.66 -.1 -.69 -.92 0 -1 C.69 -.92 .66 -.1 0 0Z" fill="url(#rg)"/>`).join("")}${[0,1,2,3,4].map(i=>`<path transform="rotate(${i*72+34}) scale(.74)" d="M0 0 C-.62 -.1 -.65 -.92 0 -1 C.65 -.92 .62 -.1 0 0Z" fill="url(#rg)"/>`).join("")}<ellipse rx=".46" ry=".4" fill="#f3c3cf"/><ellipse rx=".36" ry=".31" transform="rotate(50)" fill="#d98ea4"/><ellipse rx=".26" ry=".22" transform="rotate(100)" fill="#f3c3cf"/><ellipse rx=".16" ry=".14" fill="#d98ea4"/></g>
+ <g id="bloom">${[0,1,2,3,4].map(i=>`<path transform="rotate(${i*72})" d="M0 0 C-.5 -.12 -.6 -.86 -.18 -.98 Q0 -.9 .18 -.98 C.6 -.86 .5 -.12 0 0Z" fill="url(#bg2)" stroke="rgba(176,140,90,.45)" stroke-width=".025"/>`).join("")}<circle r=".17" fill="#e9d6b0"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<circle cx="${(Math.cos(i*.698)*.22).toFixed(3)}" cy="${(Math.sin(i*.698)*.22).toFixed(3)}" r=".045" fill="${i%2?"#c99a45":"#e0b867"}"/>`).join("")}</g>
+ <path id="goldleaf" d="M0 0 Q.5 -.45 1 0 Q.5 .45 0 0Z" fill="#c9a36f" stroke="rgba(168,119,44,.55)" stroke-width=".05"/>
 </defs></svg>`;
 const use = (id, x, y, s, rot = 0) => `<use href="#${id}" transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"/>`;
 
@@ -100,9 +104,8 @@ const couple = `<svg class="couple" viewBox="-125 -292 262 296" aria-hidden="tru
 
 document.body.insertAdjacentHTML("afterbegin", defs);
 document.getElementById("divider").outerHTML = divider();
-document.getElementById("corners").outerHTML = spray(0, "corner tl") + spray(1, "corner tr");
-document.getElementById("scene").innerHTML = spray(0, "side l") + couple + spray(1, "side r") +
- `<div class="hedge">${Array.from({length:16},(_,i)=>`<svg viewBox="-12 -12 24 24">${use(i%3===1?"bloom":"rose",0,0,i%3===1?10:9.5,i*37)}</svg>`).join("")}</div>`;
+document.getElementById("corners").outerHTML = `<img class="corner tl" src="art/corner.webp" alt=""><img class="corner tr" src="art/corner.webp" alt="">`;
+document.getElementById("scene").innerHTML = `<svg class="hills" viewBox="0 0 720 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C120 20 220 30 330 55 S560 90 720 40 V140 H0Z" fill="#f5d3dc"/><path d="M0 95 C140 70 260 80 380 98 S600 110 720 82 V140 H0Z" fill="#eebcca"/></svg><img class="art" src="art/scene.webp" alt=""><div class="ground"></div>`;
 document.getElementById("petals").innerHTML = [[4,0,11,0],[13,6,14,1],[22,3,12,2],[31,9,15,0],[42,1,13,1],[53,7,16,2],[61,4,12,0],[70,10,14,1],[79,2,13,2],[88,8,15,0],[95,5,12,1],[48,12,17,2],[17,13,16,1],[84,14,13,0]]
  .map(([l,d,s,c])=>`<span style="left:${l}%;animation-delay:-${d}s;animation-duration:${s}s;background:${["#d85a86","#f193b4","#ffffff"][c]}"></span>`).join("");
 
@@ -116,7 +119,7 @@ function render() {
  const c = copy[lang];
  $("card").lang = lang; $("card").dir = (lang==="ar"||lang==="fa") ? "rtl" : "ltr";
  document.querySelectorAll("#langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang===lang));
- $("names").textContent = names[lang];
+ $("names").textContent = names[lang]; $("invite").textContent = invite[lang];
  $("arname").hidden = (lang==="ar"||lang==="fa");
  $("date").textContent = six ? sixPm[lang] : c[0];
  $("q").textContent = c[1]; $("nameLabel").textContent = c[2]; $("yes").textContent = c[3]; $("no").textContent = c[4];

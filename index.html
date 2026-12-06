@@ -51,9 +51,9 @@ const copy = {
  fa: ["شنبه، ۲ ژانویهٔ ۲۰۲۷ · ساعت ۳ بعدازظهر","در جشن نامزدی ما همراه می‌شوید؟","نام شما","می‌آیم","نمی‌آیم","ارسال پاسخ","در حال ارسال…","از اینکه به ما خبر دادید سپاسگزاریم.","پاسخ ارسال نشد. لطفاً دوباره تلاش کنید.","لطفاً نام خود را بنویسید و یک پاسخ انتخاب کنید."],
  az: ["Şənbə, 2 yanvar 2027 · saat 15:00","Nişan mərasimimizə gələcəksiniz?","Adınız","Gələcəyəm","Gələ bilməyəcəyəm","Cavabımı göndər","Göndərilir…","Cavabınız üçün təşəkkür edirik.","Cavabınız göndərilmədi. Yenidən cəhd edin.","Zəhmət olmasa adınızı yazın və cavab seçin."]
 };
-// The 6 PM invitation links here with ?t=6, so its guests see the later time.
-const six = new URLSearchParams(location.search).get("t") === "6";
-const sixPm = { en:"Saturday, January 2, 2027 · 6 PM", ar:"السبت، ٢ يناير ٢٠٢٧ · ٦ مساءً", fa:"شنبه، ۲ ژانویهٔ ۲۰۲۷ · ساعت ۶ عصر", az:"Şənbə, 2 yanvar 2027 · saat 18:00" };
+// The 5 PM invitation links here with ?t=5 (older 6 PM links used ?t=6), so its guests see the later time.
+const late = ["5","6"].includes(new URLSearchParams(location.search).get("t"));
+const latePm = { en:"Saturday, January 2, 2027 · 5 PM", ar:"السبت، ٢ يناير ٢٠٢٧ · ٥ مساءً", fa:"شنبه، ۲ ژانویهٔ ۲۰۲۷ · ساعت ۵ عصر", az:"Şənbə, 2 yanvar 2027 · saat 17:00" };
 const names = { en:"Majd & Sara", ar:"مجد وسارا", fa:"مجد و سارا", az:"Majd və Sara" };
 const invite = { en:"Join us to celebrate our engagement", ar:"يسعدنا أن تشاركونا فرحة خطوبتنا", fa:"خوشحال می‌شویم در جشن نامزدی‌مان کنار ما باشید", az:"Nişanımıza dəvətlisiniz" };
 
@@ -121,7 +121,7 @@ function render() {
  document.querySelectorAll("#langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang===lang));
  $("names").textContent = names[lang]; $("invite").textContent = invite[lang];
  $("arname").hidden = (lang==="ar"||lang==="fa");
- $("date").textContent = six ? sixPm[lang] : c[0];
+ $("date").textContent = late ? latePm[lang] : c[0];
  $("q").textContent = c[1]; $("nameLabel").textContent = c[2]; $("yes").textContent = c[3]; $("no").textContent = c[4];
  $("send").textContent = c[sending?6:5]; $("thanks").textContent = c[7];
  if (!$("error").hidden) $("error").textContent = $("error").dataset.kind==="missing" ? c[9] : c[8];
@@ -132,7 +132,7 @@ $("form").addEventListener("submit", async e => {
  const name = $("name").value.trim(), choice = new FormData($("form")).get("attending");
  if (!name || !choice) return showError("missing");
  $("error").hidden = true; sending = true; $("send").disabled = true; render();
- const body = new URLSearchParams({ [FORM.name]: name, [FORM.attending]: choice==="yes" ? "Yes" : "No", [FORM.time]: six ? "6 PM" : "3 PM" });
+ const body = new URLSearchParams({ [FORM.name]: name, [FORM.attending]: choice==="yes" ? "Yes" : "No", [FORM.time]: late ? "5 PM" : "3 PM" });
  try {
   // Google Forms accepts the answer but does not let pages read its response, so a network failure is the only error we can see.
   await fetch(`https://docs.google.com/forms/d/e/${FORM.id}/formResponse`, { method: "POST", mode: "no-cors", body });

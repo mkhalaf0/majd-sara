@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Amiri:wght@400;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div class="petals" aria-hidden="true" id="petals"></div>
@@ -39,7 +39,7 @@
   <p class="thanks" role="status" id="thanks" hidden></p>
  </article>
 </main>
-<footer class="scene" aria-hidden="true" id="scene"></footer>
+<footer class="scene" aria-hidden="true" id="scene" style="position:relative;overflow:hidden;height:auto;display:block"></footer>
 
 <script>
 // ---- Replies go to the hosts' Google Form (its answers land in their Google Sheet). ----
@@ -104,8 +104,8 @@ const couple = `<svg class="couple" viewBox="-125 -292 262 296" aria-hidden="tru
 
 document.body.insertAdjacentHTML("afterbegin", defs);
 document.getElementById("divider").outerHTML = divider();
-document.getElementById("corners").outerHTML = `<img class="corner tl" src="art/corner.webp" alt=""><img class="corner tr" src="art/corner.webp" alt="">`;
-document.getElementById("scene").innerHTML = `<svg class="hills" viewBox="0 0 720 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C120 20 220 30 330 55 S560 90 720 40 V140 H0Z" fill="#f5d3dc"/><path d="M0 95 C140 70 260 80 380 98 S600 110 720 82 V140 H0Z" fill="#eebcca"/></svg><img class="art" src="art/scene.webp" alt=""><div class="ground"></div>`;
+document.getElementById("corners").outerHTML = `<img class="corner tl" src="art/corner.webp?v=2" alt="" style="position:absolute;top:0;left:0;width:min(92px,21vw);height:auto;pointer-events:none"><img class="corner tr" src="art/corner.webp?v=2" alt="" style="position:absolute;top:0;right:0;width:min(92px,21vw);height:auto;transform:scaleX(-1);pointer-events:none">`;
+document.getElementById("scene").innerHTML = `<svg class="hills" viewBox="0 0 720 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C120 20 220 30 330 55 S560 90 720 40 V140 H0Z" fill="#f5d3dc"/><path d="M0 95 C140 70 260 80 380 98 S600 110 720 82 V140 H0Z" fill="#eebcca"/></svg><img class="art" src="art/scene.webp?v=2" alt="" width="720" height="432" style="display:block;width:100%;height:auto"><div class="ground"></div>`;
 document.getElementById("petals").innerHTML = [[4,0,11,0],[13,6,14,1],[22,3,12,2],[31,9,15,0],[42,1,13,1],[53,7,16,2],[61,4,12,0],[70,10,14,1],[79,2,13,2],[88,8,15,0],[95,5,12,1],[48,12,17,2],[17,13,16,1],[84,14,13,0]]
  .map(([l,d,s,c])=>`<span style="left:${l}%;animation-delay:-${d}s;animation-duration:${s}s;background:${["#d85a86","#f193b4","#ffffff"][c]}"></span>`).join("");
 
